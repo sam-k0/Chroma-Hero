@@ -277,7 +277,7 @@ void SavePicker()
     if (!WriteIniValue(CfgFilename(), SectionName, KeyNameColor, std::to_string((int)((double)col))))
     {
         // err reading
-        Misc::Print("Error reading color from options.ini (Err. 3)");
+        Misc::Print("Error reading color from options.ini (Err. 3)", CLR_RED);
     }
 
     Misc::CallBuiltinA("variable_global_set", { "opt_hero_color", col });

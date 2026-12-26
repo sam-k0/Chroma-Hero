@@ -15,7 +15,7 @@
 
 HINSTANCE DllHandle; // Self modhandle
 
-std::string gPluginName = "sam-k0.ColorfulHero.yytk";
+std::string gPluginName = "sam-k0.loophero.chromahero";
 YYTKPlugin* gThisPlugin = nullptr;
 
 

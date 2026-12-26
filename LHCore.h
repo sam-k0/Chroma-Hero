@@ -35,9 +35,6 @@ namespace LHCore {
         ResolveCoreParams_t* params = static_cast<ResolveCoreParams_t*>(lpParam);
         YYTKPlugin* plugin = params->plugin;
         CoreFoundCallback_t callback = params->callback;
-#ifdef DEBUG
-        Misc::Print("Importing Core function");
-#endif
         void* rawCoreReady;
         void* rawRegisterModule;
         void* rawUnregisterModule;
@@ -52,9 +49,6 @@ namespace LHCore {
                 pCoreReady = reinterpret_cast<CoreReady>(rawCoreReady);
                 if (pCoreReady() == true)
                 {
-#ifdef DEBUG
-                    Misc::Print("Core is present", CLR_GREEN);
-#endif
                     isCoreReady = true;
 
                     // Loading register function
@@ -62,9 +56,6 @@ namespace LHCore {
                     {
                         pRegisterModule = reinterpret_cast<RegisterModule>(rawRegisterModule);
                         pRegisterModule(gPluginName, gThisPlugin);
-#ifdef DEBUG
-                        Misc::Print("Registered to Core", CLR_GREEN);
-#endif
                         if (PmGetExported("API_InstallPrePatch", rawInstallPrePatch) == YYTK_OK)
                             pInstallPrePatch = reinterpret_cast<InstallPatch>(rawInstallPrePatch);
                         if (PmGetExported("API_InstallPostPatch", rawInstallPostPatch) == YYTK_OK)
